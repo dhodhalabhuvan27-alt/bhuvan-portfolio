@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhuvan Harshaj Ravikumar — 3D AI &amp; ML Portfolio</title>
+  <meta name="description" content="Interactive 3D portfolio of Bhuvan Harshaj Ravikumar — featuring GoldenHour AI, VeloGuard AI, MedPulse 3D, and PaySplit AI. B.Eng (Hons) CSE (AI & ML) at VIT Mauritius & BS in Management and Data Science at IIT Madras." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-Viewport 3D WebGL Background Scene -->
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Floating Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <!-- Floating Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="nav-brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">BHUVAN<span class="brand-accent">.AI</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#projects">Projects</a>
+      <a href="#record">World Record</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="assets/Bhuvan_Harshaj_Ravikumar_Resume.pdf" download="Bhuvan_Harshaj_Ravikumar_Resume.pdf" class="btn-nav">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>Resume</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="#projects">Projects</a>
+    <a href="#record">World Record</a>
+    <a href="#about">Profile</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+    <a href="assets/Bhuvan_Harshaj_Ravikumar_Resume.pdf" download="Bhuvan_Harshaj_Ravikumar_Resume.pdf" class="mobile-resume">Download Resume PDF</a>
+  </div>
+
+  <!-- Orbit Mode Hint Banner -->
+  <div class="orbit-banner" id="orbit-banner" role="status" aria-live="polite">
+    <span class="orbit-pulse"></span>
+    <span><strong>3D Inspect Mode:</strong> Drag to rotate · Scroll to zoom · Double-click to reset</span>
+    <button type="button" id="exit-orbit-btn" class="orbit-exit-btn">Exit Mode</button>
+  </div>
+
+  <!-- Main Content Overlay -->
+  <main id="content">
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal visible">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>INDIA&ndash;MAURITIUS &bull; AI, ML &amp; 3D SYSTEMS</span>
+          </div>
+
+          <h1 class="hero-title">
+            Bhuvan Harshaj<br />
+            <span class="title-gradient">Ravikumar</span>
+          </h1>
+
+          <p class="hero-role">
+            B.Eng (Hons) CSE in <strong>AI &amp; ML</strong>
+            <span class="role-sep">/</span>
+            BS in <strong>Management &amp; Data Science</strong>
+          </p>
+
+          <p class="hero-summary">
+            Dual-degree builder at <strong>VIT Mauritius</strong> and <strong>IIT Madras</strong> shipping real-time AI safety platforms, Three.js digital twins, and multimodal Gemini agents — Elite World Record holder and former Head Boy.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn-primary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+              <span>View Projects (4)</span>
+            </a>
+            <button type="button" id="explore-3d-btn" class="btn-ghost">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+                <path d="m2 17 10 5 10-5" />
+                <path d="m2 12 10 5 10-5" />
+              </svg>
+              <span>Explore 3D Scene</span>
+            </button>
+            <a href="assets/Bhuvan_Harshaj_Ravikumar_Resume.pdf" target="_blank" rel="noopener" class="btn-text">
+              View Resume &rarr;
+            </a>
+          </div>
+
+          <div class="hero-metrics" aria-label="Key highlights">
+            <div class="metric">
+              <span class="metric-val">4</span>
+              <span class="metric-label">AI &amp; 3D Projects</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <span class="metric-val">430</span>
+              <span class="metric-label">Integrals Solved</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <span class="metric-val">36h 36m</span>
+              <span class="metric-label">Record Marathon</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <span class="metric-val">2</span>
+              <span class="metric-label">Degree Programs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Cartoon Portrait Stage -->
+        <div class="hero-visual reveal visible">
+          <div class="avatar-stage" id="avatar-stage">
+            <div class="float-chip chip-top-left" data-depth="32">
+              <span class="chip-icon gold">&int;</span>
+              <span>430 Integrals</span>
+            </div>
+            <div class="float-chip chip-top-right" data-depth="42">
+              <span class="chip-dot"></span>
+              <span>AI &amp; 3D</span>
+            </div>
+            <div class="float-chip chip-bottom-left" data-depth="28">
+              <span>IITM &times; VIT</span>
+            </div>
+
+            <div class="avatar-card" id="avatar-card">
+              <div class="avatar-ring" aria-hidden="true"></div>
+              <div class="avatar-ring ring-inner" aria-hidden="true"></div>
+              <div class="card-glare" id="card-glare" aria-hidden="true"></div>
+
+              <div class="avatar-frame">
+                <img
+                  id="avatar-img"
+                  src="assets/avatar-cel.jpg"
+                  data-fallback="assets/avatar-original.png"
+                  alt="Cartoon illustrated portrait avatar of Bhuvan Harshaj Ravikumar"
+                  class="avatar-photo mode-cel"
+                />
+                <div class="avatar-caption">
+                  <div>
+                    <div class="caption-name">Bhuvan Harshaj</div>
+                    <div class="caption-meta" id="avatar-mode-label">Cartoon Avatar &bull; AI/ML</div>
+                  </div>
+                  <span class="caption-badge">2030</span>
+                </div>
+              </div>
+
+              <div class="avatar-switcher" role="tablist" aria-label="Avatar style switcher">
+                <button type="button" class="switch-btn active" data-mode="cel" role="tab" aria-selected="true">Cartoon</button>
+                <button type="button" class="switch-btn" data-mode="cartoon" role="tab" aria-selected="false">3D Stylized</button>
+                <button type="button" class="switch-btn" data-mode="original" role="tab" aria-selected="false">Original</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#projects" class="scroll-cue" aria-label="Scroll to Projects">
+        <span class="scroll-mouse"><span></span></span>
+        <span class="scroll-text">Scroll to explore projects &amp; 3D scene</span>
+      </a>
+    </section>
+
+    <!-- FEATURED PROJECTS SECTION -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Shipped Systems &bull; Nov&ndash;Dec 2026</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">
+            Real-time emergency AI, highway physics safety, Three.js supply-chain digital twins, and multimodal vision fintech agents — built, tested, and deployed.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects">
+          <button type="button" class="filter-pill project-filter active" data-project-filter="all">All Projects (4)</button>
+          <button type="button" class="filter-pill project-filter" data-project-filter="3d">3D / Three.js</button>
+          <button type="button" class="filter-pill project-filter" data-project-filter="ai">AI &amp; Vision</button>
+          <button type="button" class="filter-pill project-filter" data-project-filter="safety">Safety &amp; Routing</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- PROJECT 1: GoldenHour AI -->
+          <article class="glass-card spotlight-card project-card tilt-project reveal" data-project-cat="3d ai safety" data-accent="amber">
+            <div class="project-preview preview-goldenhour" aria-hidden="true">
+              <div class="preview-grid-lines"></div>
+              <svg viewBox="0 0 420 148" class="preview-svg" fill="none">
+                <circle cx="96" cy="74" r="52" stroke="rgba(245,158,11,0.22)" stroke-width="1" stroke-dasharray="4 4" />
+                <circle cx="96" cy="74" r="34" stroke="rgba(239,68,68,0.4)" stroke-width="1.5" />
+                <circle cx="96" cy="74" r="14" fill="rgba(239,68,68,0.18)" stroke="#f87171" stroke-width="1.6" />
+                <circle cx="96" cy="74" r="4" fill="#fbbf24" />
+                <path d="M96 74 L172 48 L244 74 L322 46" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4" />
+                <circle cx="172" cy="48" r="5" fill="#22d3ee" />
+                <circle cx="244" cy="74" r="5" fill="#f59e0b" />
+                <rect x="308" y="30" width="32" height="32" rx="8" fill="rgba(34,211,238,0.14)" stroke="#22d3ee" stroke-width="1.6" />
+                <path d="M324 38v16M316 46h16" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M18 112 h42 l10 -22 l12 40 l11 -26 l8 8 h44" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="190" y="114" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">8.0G &bull; 12km ER &bull; 3D CITY</text>
+                <text x="190" y="131" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="10">TRIAGE 0&ndash;100 &bull; 7 UNIT TESTS</text>
+              </svg>
+              <span class="preview-index">01</span>
+              <span class="preview-date">December 2026</span>
+            </div>
+
+            <div class="project-body">
+              <div class="project-header">
+                <div>
+                  <span class="project-tag tag-amber">Emergency AI &bull; Three.js</span>
+                  <h3 class="project-title">GoldenHour AI</h3>
+                  <p class="project-tagline">Real-Time Crash Response &amp; ER Dispatch Platform</p>
+                </div>
+              </div>
+
+              <div class="project-kpi-row">
+                <span class="kpi-chip">8.0G / 3.0G Detect</span>
+                <span class="kpi-chip">12 km Overpass</span>
+                <span class="kpi-chip">7 Unit Tests</span>
+              </div>
+
+              <ul class="project-bullets">
+                <li>Synced 3-view emergency app (<code>/</code>, <code>/sensor</code>, <code>/hospital</code>) combining mobile <strong>DeviceMotionEvent</strong> crash detection (8.0G default, 3.0G mode, 10s cancel timer), live hospitals within 12 km (OpenStreetMap Overpass), OSRM routing, and a <strong>Three.js 3D City</strong> view.</li>
+                <li>Weighted triage scorer (0&ndash;100 across G-force, speed drop, rollover, airbags, consciousness) and hospital selector (ETA 40%, trauma fit 25%, readiness 20%, beds 15%) filtering out zero-bed ERs with live rerouting and Apple/Google Maps QR links.</li>
+                <li>Voice-guided first-aid (Web Speech + Gemini API) and Telegram alerts via a <strong>FastAPI proxy</strong> protecting API keys server-side, synced with WebSockets/Supabase Realtime, verified by 7 unit tests, and deployed on Netlify HTTPS.</li>
+              </ul>
+
+              <div class="project-tech">
+                <span>Three.js</span>
+                <span>FastAPI</span>
+                <span>Gemini API</span>
+                <span>WebSockets</span>
+                <span>Supabase</span>
+                <span>OSRM</span>
+                <span>Netlify</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://goldenhour-ai.netlify.app/" target="_blank" rel="noopener" class="proj-btn proj-btn-live">
+                  <span>Live Demo</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+                <a href="https://github.com/dhodhalabhuvan27-alt/goldenhour-ai" target="_blank" rel="noopener" class="proj-btn proj-btn-code">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: VeloGuard AI -->
+          <article class="glass-card spotlight-card project-card tilt-project reveal" data-project-cat="safety ai" data-accent="cyan">
+            <div class="project-preview preview-veloguard" aria-hidden="true">
+              <div class="preview-grid-lines"></div>
+              <svg viewBox="0 0 420 148" class="preview-svg" fill="none">
+                <path d="M24 114 C 95 112, 128 32, 210 42 C 292 52, 324 98, 396 34" stroke="#22d3ee" stroke-width="2.4" />
+                <path d="M24 114 C 95 112, 128 32, 210 42 C 292 52, 324 98, 396 34 L396 130 L24 130 Z" fill="url(#veloGrad)" />
+                <circle cx="155" cy="48" r="7" fill="#22c55e" fill-opacity="0.28" stroke="#4ade80" stroke-width="1.8" />
+                <circle cx="235" cy="50" r="8" fill="#f59e0b" fill-opacity="0.28" stroke="#fbbf24" stroke-width="1.8" />
+                <circle cx="318" cy="76" r="9" fill="#ef4444" fill-opacity="0.28" stroke="#f87171" stroke-width="1.8" />
+                <rect x="24" y="20" width="128" height="24" rx="12" fill="rgba(6,13,28,0.85)" stroke="rgba(34,211,238,0.35)" />
+                <text x="36" y="36" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="10">&mu; = 0.45&ndash;0.75</text>
+                <text x="190" y="114" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">SAFE &rarr; CRITICAL (0&ndash;100)</text>
+                <text x="190" y="131" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="10">75s STRESS-TEST &bull; 6 PYTEST</text>
+                <defs>
+                  <linearGradient id="veloGrad" x1="0" y1="30" x2="0" y2="130" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#22d3ee" stop-opacity="0.26" />
+                    <stop offset="1" stop-color="#22d3ee" stop-opacity="0.01" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="preview-index">02</span>
+              <span class="preview-date">December 2026</span>
+            </div>
+
+            <div class="project-body">
+              <div class="project-header">
+                <div>
+                  <span class="project-tag tag-cyan">Physics Engine &bull; Full-Stack</span>
+                  <h3 class="project-title">VeloGuard AI</h3>
+                  <p class="project-tagline">Dynamic Safe-Speed &amp; Highway Hazard Platform</p>
+                </div>
+              </div>
+
+              <div class="project-kpi-row">
+                <span class="kpi-chip">&mu; = 0.45&ndash;0.75</span>
+                <span class="kpi-chip">75s Stress-Tester</span>
+                <span class="kpi-chip">6 pytest Tests</span>
+              </div>
+
+              <ul class="project-bullets">
+                <li>Dynamic safe-speed and braking physics engine factoring curve severity, weather friction (&mu; = 0.45&ndash;0.75), lighting reaction time, and zone type into a <strong>0&ndash;100 risk score</strong> (SAFE&ndash;CRITICAL) with live GPS speed tracking and Web Speech/audio alerts.</li>
+                <li>From &rarr; To route planner (Nominatim + OSRM) splitting routes into Go/Reduce/Stop zones with Apple/Google Maps links, a 75s automated stress-tester, and a <strong>Recharts blackspot analytics dashboard</strong> with corridor heatmap and CSV export.</li>
+                <li>Owner-only Admin Portal using <strong>HMAC-SHA256 HttpOnly cookie sessions</strong>, CSRF checks, rate limiting, and Netlify Blobs persistence across serverless Functions and FastAPI SSE telemetry, verified by 6 pytest tests.</li>
+              </ul>
+
+              <div class="project-tech">
+                <span>React</span>
+                <span>FastAPI</span>
+                <span>SSE Telemetry</span>
+                <span>OSRM</span>
+                <span>Recharts</span>
+                <span>Netlify Blobs</span>
+                <span>pytest</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://veloguard-ai.netlify.app/" target="_blank" rel="noopener" class="proj-btn proj-btn-live">
+                  <span>Live Demo</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+                <a href="https://github.com/dhodhalabhuvan27-alt/veloguard-ai" target="_blank" rel="noopener" class="proj-btn proj-btn-code">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: MedPulse 3D -->
+          <article class="glass-card spotlight-card project-card tilt-project reveal" data-project-cat="3d ai" data-accent="emerald">
+            <div class="project-preview preview-medpulse" aria-hidden="true">
+              <div class="preview-grid-lines"></div>
+              <svg viewBox="0 0 420 148" class="preview-svg" fill="none">
+                <!-- 3 Campus Silo Clusters -->
+                <rect x="44" y="42" width="18" height="68" rx="6" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.5" />
+                <rect x="44" y="62" width="18" height="48" rx="5" fill="rgba(52,211,153,0.4)" />
+                <rect x="68" y="34" width="18" height="76" rx="6" fill="rgba(34,211,238,0.14)" stroke="#22d3ee" stroke-width="1.5" />
+                <rect x="68" y="54" width="18" height="56" rx="5" fill="rgba(34,211,238,0.38)" />
+                <rect x="92" y="50" width="18" height="60" rx="6" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="1.5" />
+                <rect x="92" y="88" width="18" height="22" rx="5" fill="rgba(239,68,68,0.55)" />
+
+                <rect x="190" y="30" width="18" height="80" rx="6" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.5" />
+                <rect x="190" y="46" width="18" height="64" rx="5" fill="rgba(52,211,153,0.38)" />
+                <rect x="214" y="44" width="18" height="66" rx="6" fill="rgba(34,211,238,0.14)" stroke="#22d3ee" stroke-width="1.5" />
+                <rect x="214" y="68" width="18" height="42" rx="5" fill="rgba(34,211,238,0.35)" />
+
+                <rect x="318" y="46" width="18" height="64" rx="6" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.5" />
+                <rect x="318" y="70" width="18" height="40" rx="5" fill="rgba(52,211,153,0.36)" />
+                <rect x="342" y="36" width="18" height="74" rx="6" fill="rgba(245,158,11,0.14)" stroke="#fbbf24" stroke-width="1.5" />
+                <rect x="342" y="64" width="18" height="46" rx="5" fill="rgba(245,158,11,0.35)" />
+
+                <!-- Cargo Pod Dispatch Arcs -->
+                <path d="M101 44 Q 152 6, 199 28" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 3" />
+                <path d="M224 40 Q 286 10, 348 34" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="4 3" />
+                <circle cx="152" cy="19" r="4" fill="#34d399" />
+                <circle cx="286" cy="21" r="4" fill="#22d3ee" />
+                <text x="44" y="131" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10">3 CAMPUSES &bull; 9 SILOS &bull; 30-DAY FEFO TWIN</text>
+              </svg>
+              <span class="preview-index">03</span>
+              <span class="preview-date">December 2026</span>
+            </div>
+
+            <div class="project-body">
+              <div class="project-header">
+                <div>
+                  <span class="project-tag tag-emerald">Digital Twin &bull; Three.js</span>
+                  <h3 class="project-title">MedPulse 3D</h3>
+                  <p class="project-tagline">AI Medicine Supply-Chain Digital Twin</p>
+                </div>
+              </div>
+
+              <div class="project-kpi-row">
+                <span class="kpi-chip">3 Campuses / 9 Silos</span>
+                <span class="kpi-chip">30-Day FEFO Engine</span>
+                <span class="kpi-chip">14-Day Safety Buffer</span>
+              </div>
+
+              <ul class="project-bullets">
+                <li>Interactive <strong>Three.js healthcare network twin</strong> modeling 3 campuses and 9 translucent medicine silos with stockout pulse alerts (&le;5d runway), expiry halos, raycasting camera focus, Twin/Layer View, and animated 3D cargo pod dispatches.</li>
+                <li>Deterministic <strong>30-day FEFO</strong> (First-Expired, First-Out) inventory simulation and redistribution engine optimizing dynamic Reorder Points (ROP), 14-day donor safety buffers, cold-chain integrity, and demand-surge/lead-time sliders.</li>
+                <li>Causal natural-language decision briefs, copyable transfer manifests, and a state-grounded <strong>AI Supply Copilot</strong> comparing status quo vs. AI plan, deployed publicly on Netlify.</li>
+              </ul>
+
+              <div class="project-tech">
+                <span>Three.js</span>
+                <span>WebGL</span>
+                <span>FEFO Simulation</span>
+                <span>AI Supply Copilot</span>
+                <span>React</span>
+                <span>Netlify</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://medpulse-3d.netlify.app/" target="_blank" rel="noopener" class="proj-btn proj-btn-live">
+                  <span>Live Demo</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+                <a href="https://github.com/dhodhalabhuvan27-alt/medpulse-3d" target="_blank" rel="noopener" class="proj-btn proj-btn-code">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 4: PaySplit AI -->
+          <article class="glass-card spotlight-card project-card tilt-project reveal" data-project-cat="ai" data-accent="sky">
+            <div class="project-preview preview-paysplit" aria-hidden="true">
+              <div class="preview-grid-lines"></div>
+              <svg viewBox="0 0 420 148" class="preview-svg" fill="none">
+                <!-- Receipt card -->
+                <rect x="34" y="22" width="110" height="106" rx="10" fill="rgba(14,165,233,0.1)" stroke="#38bdf8" stroke-width="1.5" />
+                <line x1="48" y1="42" x2="112" y2="42" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" />
+                <line x1="48" y1="58" x2="126" y2="58" stroke="rgba(203,213,225,0.45)" stroke-width="2" stroke-linecap="round" />
+                <line x1="48" y1="72" x2="118" y2="72" stroke="rgba(203,213,225,0.45)" stroke-width="2" stroke-linecap="round" />
+                <line x1="48" y1="86" x2="122" y2="86" stroke="rgba(203,213,225,0.45)" stroke-width="2" stroke-linecap="round" />
+                <rect x="30" y="64" width="118" height="3" rx="1.5" fill="#38bdf8" />
+                <text x="48" y="112" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10">OCR SCAN</text>
+
+                <!-- Split branches -->
+                <path d="M148 75 H196 M196 42 V108 M196 42 H226 M196 75 H226 M196 108 H226" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" />
+                <rect x="228" y="30" width="150" height="24" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(56,189,248,0.35)" />
+                <rect x="228" y="63" width="150" height="24" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(52,211,153,0.4)" />
+                <rect x="228" y="96" width="150" height="24" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(245,158,11,0.35)" />
+                <text x="240" y="46" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="10">Orders v2 &bull; Link</text>
+                <text x="240" y="79" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10">Status: PAID &#10003;</text>
+                <text x="240" y="112" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="10">AG Grid Ledger</text>
+              </svg>
+              <span class="preview-index">04</span>
+              <span class="preview-date">November 2026</span>
+            </div>
+
+            <div class="project-body">
+              <div class="project-header">
+                <div>
+                  <span class="project-tag tag-sky">Multimodal Vision &bull; Hackathon</span>
+                  <h3 class="project-title">PaySplit AI</h3>
+                  <p class="project-tagline">Conversational Receipt &amp; Split-Pay Agent</p>
+                </div>
+              </div>
+
+              <div class="project-kpi-row">
+                <span class="kpi-chip">Gemini 3.8 Flash</span>
+                <span class="kpi-chip">PayPal Orders v2</span>
+                <span class="kpi-chip">AG Grid Ledger</span>
+              </div>
+
+              <ul class="project-bullets">
+                <li>Bill-splitting web app in <strong>Python and Streamlit</strong> using Google Gemini 3.8 Flash Vision AI to scan receipts and split costs from natural-language prompts.</li>
+                <li>Integrated the <strong>PayPal Orders v2 API (OAuth 2.0)</strong> to generate individual checkout links and track payment status in real time.</li>
+                <li>Created an interactive, editable expense ledger with <strong>AG Grid</strong> and deployed the open-source project to the cloud for the PayPal AI Hackathon.</li>
+              </ul>
+
+              <div class="project-tech">
+                <span>Python</span>
+                <span>Streamlit</span>
+                <span>Gemini 3.8 Flash Vision</span>
+                <span>PayPal Orders v2</span>
+                <span>OAuth 2.0</span>
+                <span>AG Grid</span>
+              </div>
+
+              <div class="project-links">
+                <span class="proj-status-pill">PayPal AI Hackathon &bull; Open-Source Cloud Deployment</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORLD RECORD + INTERACTIVE INTEGRAL LAB -->
+    <section class="section" id="record">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag tag-gold">Global Achievement</span>
+          <h2 class="section-title">Elite World Records Title</h2>
+          <p class="section-subtitle">
+            The Longest Mathematical Integration Problem-Solving Marathon by a Team &mdash; sustained precision across 36 continuous hours.
+          </p>
+        </div>
+
+        <div class="record-card reveal">
+          <div class="record-left">
+            <div class="record-badge">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              </svg>
+              <span>Official Group World Record Holder</span>
+            </div>
+
+            <h3 class="record-headline">
+              Longest Mathematical Integration<br />Problem-Solving Marathon
+            </h3>
+
+            <p class="record-desc">
+              Verified team endurance feat solving advanced calculus integration problems back-to-back without stopping. Built on mathematical rigor, teamwork, and sharp analytical stamina.
+            </p>
+
+            <div class="record-stats">
+              <div class="stat-tile">
+                <span class="stat-num" data-count-text="36h 36m 36s">36h 36m 36s</span>
+                <span class="stat-lbl">Continuous Duration</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-num" data-count="430">430</span>
+                <span class="stat-lbl">Problems Solved</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-num" data-count="36">36</span>
+                <span class="stat-lbl">Team Participants</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="record-lab">
+            <div class="lab-header">
+              <span class="lab-title">Interactive Calculus Preview</span>
+              <span class="lab-readout" id="integral-readout">&int;<sub>0</sub><sup>3.14</sup> f(x) dx = 5.14</span>
+            </div>
+            <canvas id="integral-canvas" width="460" height="220" aria-label="Interactive definite integral graph"></canvas>
+            <div class="lab-controls">
+              <label for="limit-slider">Upper limit <strong>b</strong></label>
+              <input type="range" id="limit-slider" min="0.5" max="6.28" step="0.02" value="3.14" />
+              <span class="limit-val" id="limit-val">3.14</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE & LEADERSHIP -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Profile</span>
+          <h2 class="section-title">Engineering Meets Analytical Leadership</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card spotlight-card reveal">
+            <div class="card-kicker">WHO I AM</div>
+            <h3 class="card-title">AI &amp; ML Builder with Dual Focus</h3>
+            <p class="card-text">
+              B.Eng (Hons) Computer Science candidate specializing in Artificial Intelligence (AI) and Machine Learning (ML), alongside a BS in Management and Data Science at IIT Madras. Ships full-stack AI apps combining Three.js WebGL twins, FastAPI telemetry proxies, Google Gemini multimodal vision, and cloud deployments backed by Google and Microsoft certifications.
+            </p>
+            <div class="pill-row">
+              <span class="meta-pill">India&ndash;Mauritius</span>
+              <span class="meta-pill">Three.js &amp; WebGL</span>
+              <span class="meta-pill">Gemini Vision AI</span>
+              <span class="meta-pill">FastAPI &amp; Netlify</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card reveal">
+            <div class="card-kicker">LEADERSHIP &amp; LANGUAGES</div>
+            <h3 class="card-title">Former Head Boy &amp; Council Member</h3>
+            <p class="card-text">
+              Demonstrated leadership coordinating student teams, events, and technical initiatives with clear communication and analytical judgment &mdash; translating complex engineering concepts into collaborative impact.
+            </p>
+            <div class="lang-grid" aria-label="Spoken languages">
+              <div class="lang-item">
+                <span class="lang-name">English</span>
+                <span class="lang-bar"><span style="width: 100%"></span></span>
+              </div>
+              <div class="lang-item">
+                <span class="lang-name">Tamil</span>
+                <span class="lang-bar"><span style="width: 100%"></span></span>
+              </div>
+              <div class="lang-item">
+                <span class="lang-name">Telugu</span>
+                <span class="lang-bar"><span style="width: 95%"></span></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION TIMELINE -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Academic Path</span>
+          <h2 class="section-title">Education</h2>
+          <p class="section-subtitle">
+            Pursuing concurrent degrees in India and Mauritius built on a strong STEM school foundation.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-node"></div>
+            <div class="glass-card spotlight-card timeline-card">
+              <div class="timeline-top">
+                <span class="year-badge">2030</span>
+                <span class="loc-label">Chennai, Tamil Nadu, India</span>
+              </div>
+              <h3 class="edu-school">IIT Madras (Indian Institute of Technology Madras)</h3>
+              <p class="edu-degree">BS in Management and Data Science</p>
+              <p class="edu-note">Developing analytical decision-making, statistics, and data science foundations from one of India's premier institutes.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-node"></div>
+            <div class="glass-card spotlight-card timeline-card">
+              <div class="timeline-top">
+                <span class="year-badge">2030</span>
+                <span class="loc-label">Mauritius</span>
+              </div>
+              <h3 class="edu-school">VIT Mauritius</h3>
+              <p class="edu-degree">B.Eng (Hons) Computer Science and Engineering &mdash; Specialisation in AI and ML</p>
+              <p class="edu-note">Focused on computer science engineering, artificial intelligence, machine learning, and cloud-ready software development.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Stack &amp; Capabilities</span>
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter skills">
+          <button type="button" class="filter-pill skill-filter active" data-filter="all">All</button>
+          <button type="button" class="filter-pill skill-filter" data-filter="lang">Languages</button>
+          <button type="button" class="filter-pill skill-filter" data-filter="ai">Frameworks &amp; AI/ML</button>
+          <button type="button" class="filter-pill skill-filter" data-filter="cloud">Tools &amp; Cloud</button>
+          <button type="button" class="filter-pill skill-filter" data-filter="lead">Math &amp; Leadership</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <article class="glass-card spotlight-card skill-card reveal" data-cat="lang">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h3>Languages</h3>
+            <p>Core engineering languages for AI pipelines, web apps, and interactive frontends &mdash; expanding into systems programming.</p>
+            <div class="skill-chips">
+              <span>Python</span>
+              <span>HTML/CSS</span>
+              <span class="chip-muted">C++ (In Progress)</span>
+              <span class="chip-muted">Rust (In Progress)</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card skill-card reveal" data-cat="ai">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a4 4 0 0 0 8 0v-2h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4Z" />
+                <circle cx="9.5" cy="11.5" r="1" />
+                <circle cx="14.5" cy="11.5" r="1" />
+              </svg>
+            </div>
+            <h3>AI / ML &amp; Multimodal Vision</h3>
+            <p>Applied machine learning, multimodal receipt &amp; hazard reasoning, and agentic copilots powered by Google Gemini.</p>
+            <div class="skill-chips">
+              <span>Machine Learning (ML)</span>
+              <span>Artificial Intelligence (AI)</span>
+              <span>Google Gemini API</span>
+              <span>Data Analysis</span>
+              <span>App Building</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card skill-card reveal" data-cat="ai">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+                <path d="m2 17 10 5 10-5" />
+                <path d="m2 12 10 5 10-5" />
+              </svg>
+            </div>
+            <h3>Frameworks &amp; 3D Web</h3>
+            <p>Shipping interactive Three.js WebGL twins, modern React interfaces, FastAPI proxies, and Streamlit AI agents.</p>
+            <div class="skill-chips">
+              <span>React (18/19)</span>
+              <span>Three.js (WebGL)</span>
+              <span>FastAPI</span>
+              <span>Streamlit</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card skill-card reveal" data-cat="cloud">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+              </svg>
+            </div>
+            <h3>Tools &amp; Cloud</h3>
+            <p>Production serverless deployment, state persistence, enterprise tooling, and version-controlled workflows.</p>
+            <div class="skill-chips">
+              <span>Google Cloud</span>
+              <span>Netlify (Functions &amp; Blobs)</span>
+              <span>Microsoft Enterprise Tools</span>
+              <span>Git</span>
+              <span>GitHub</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card skill-card reveal" data-cat="lead">
+            <div class="skill-icon icon-gold">
+              <span class="glyph-sigma">&int;</span>
+            </div>
+            <h3>Mathematics &amp; Modeling</h3>
+            <p>Group World Record Holder for solving 430 integration problems in 36h 36m 36s, applied to physics &amp; FEFO simulations.</p>
+            <div class="skill-chips">
+              <span>Calculus</span>
+              <span>FEFO / ROP Modeling</span>
+              <span>Braking Physics</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card skill-card reveal" data-cat="lead">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3>Leadership &amp; Communication</h3>
+            <p>Former Head Boy and council member communicating fluently across English, Tamil, and Telugu.</p>
+            <div class="skill-chips">
+              <span>Former Head Boy</span>
+              <span>English</span>
+              <span>Tamil</span>
+              <span>Telugu</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS & ACHIEVEMENTS -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Credentials</span>
+          <h2 class="section-title">Certifications &amp; Achievements</h2>
+        </div>
+
+        <div class="certs-grid">
+          <article class="glass-card spotlight-card cert-card reveal">
+            <div class="cert-issuer issuer-progress">In Progress &bull; Coursera</div>
+            <h3>C++ Programming Fundamentals</h3>
+            <p>Structured systems programming and foundational C++ coursework offered by Microsoft on Coursera.</p>
+            <div class="cert-meta">Microsoft (Coursera) &bull; In Progress</div>
+          </article>
+
+          <article class="glass-card spotlight-card cert-card reveal">
+            <div class="cert-issuer issuer-progress">In Progress &bull; Coursera</div>
+            <h3>Rust Fundamentals</h3>
+            <p>Memory-safe systems programming fundamentals offered by Duke University on Coursera.</p>
+            <div class="cert-meta">Duke University (Coursera) &bull; In Progress</div>
+          </article>
+
+          <article class="glass-card spotlight-card cert-card reveal">
+            <div class="cert-issuer issuer-google">Google AI Professional Certificate</div>
+            <h3>Google AI for Data Analysis</h3>
+            <p>Applied AI workflows for structuring, exploring, and interpreting data alongside rigorous Google cloud coursework.</p>
+            <div class="cert-meta">Certified &bull; Google</div>
+          </article>
+
+          <article class="glass-card spotlight-card cert-card reveal">
+            <div class="cert-issuer issuer-google">Google AI Professional Certificate</div>
+            <h3>Google AI for App Building</h3>
+            <p>Designing and prototyping intelligent applications powered by modern Google AI and digital cloud capabilities.</p>
+            <div class="cert-meta">Certified &bull; Google</div>
+          </article>
+
+          <article class="glass-card spotlight-card cert-card reveal">
+            <div class="cert-issuer issuer-ms">Microsoft Technical Certification</div>
+            <h3>Microsoft Python Development</h3>
+            <p>Core software certification building strong Python foundations, platform fluency, and enterprise development tools.</p>
+            <div class="cert-meta">Certified &bull; Microsoft</div>
+          </article>
+
+          <article class="glass-card spotlight-card cert-card reveal">
+            <div class="cert-issuer issuer-event">Middlesex University Mauritius</div>
+            <h3>Hack the Campus Competition</h3>
+            <p>Certificate of Participation earned in the campus hackathon held on 02 October 2026 in Mauritius.</p>
+            <div class="cert-meta">October 2026</div>
+          </article>
+        </div>
+
+        <article class="glass-card spotlight-card cert-highlight reveal">
+          <div>
+            <div class="cert-issuer issuer-gold">Elite World Records</div>
+            <h3>Mathematics Group World Record Holder</h3>
+            <p>Team of 36 solved 430 mathematical integration problems in 36h 36m 36s.</p>
+          </div>
+          <a href="#record" class="btn-ghost">Explore Record Lab &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Connect</span>
+          <h2 class="section-title">Let's Build Something Intelligent</h2>
+          <p class="section-subtitle">
+            India&ndash;Mauritius &mdash; open to AI/ML engineering, Three.js digital twins, hackathons, research collaborations, and data science roles.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <button type="button" class="glass-card spotlight-card contact-tile reveal" data-copy="dhodhala.bhuvan27@gmail.com">
+            <span class="contact-label">Personal Email</span>
+            <span class="contact-val">dhodhala.bhuvan27@gmail.com</span>
+            <span class="contact-hint">Click to copy</span>
+          </button>
+
+          <button type="button" class="glass-card spotlight-card contact-tile reveal" data-copy="26f3200063@mg.study.iitm.ac.in">
+            <span class="contact-label">IIT Madras Email</span>
+            <span class="contact-val">26f3200063@mg.study.iitm.ac.in</span>
+            <span class="contact-hint">Click to copy</span>
+          </button>
+
+          <button type="button" class="glass-card spotlight-card contact-tile reveal" data-copy="+23054801312">
+            <span class="contact-label">Phone (Mauritius)</span>
+            <span class="contact-val">+230 54801312</span>
+            <span class="contact-hint">Click to copy</span>
+          </button>
+
+          <button type="button" class="glass-card spotlight-card contact-tile reveal" data-copy="+918248386045">
+            <span class="contact-label">Phone (India)</span>
+            <span class="contact-val">+91 8248386045</span>
+            <span class="contact-hint">Click to copy</span>
+          </button>
+        </div>
+
+        <div class="contact-actions reveal">
+          <a href="mailto:dhodhala.bhuvan27@gmail.com" class="btn-primary">Send Email</a>
+          <a href="https://www.linkedin.com/in/bhuvan-harshaj-0161b82aa/" target="_blank" rel="noopener" class="btn-ghost">LinkedIn Profile &nearr;</a>
+          <a href="https://bhuvan-harshaj.netlify.app/" target="_blank" rel="noopener" class="btn-ghost">Live Portfolio &nearr;</a>
+          <a href="assets/Bhuvan_Harshaj_Ravikumar_Resume.pdf" download="Bhuvan_Harshaj_Ravikumar_Resume.pdf" class="btn-ghost">Download Resume PDF</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating 3D Control Dock -->
+  <div class="scene-dock" aria-label="3D scene controls">
+    <button type="button" id="dock-orbit" class="dock-btn" title="Toggle interactive 3D orbit mode">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" />
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10" />
+      </svg>
+      <span>3D Orbit</span>
+    </button>
+    <button type="button" id="dock-reset" class="dock-btn dock-icon" title="Reset camera view" aria-label="Reset camera view">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Bhuvan Harshaj Ravikumar &bull; India&ndash;Mauritius</span>
+      <span>Interactive Three.js WebGL Portfolio</span>
+    </div>
+  </footer>
+
+  <!-- Locally Bundled Three.js (zero CDN dependency) -->
+  <script src="assets/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

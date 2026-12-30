@@ -1,0 +1,12 @@
+# Netlify local link state (never commit)
+.netlify/
+
+# macOS metadata
+.DS_Store
+._*
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+.env
+.env.*
