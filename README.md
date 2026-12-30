@@ -1,4 +1,4 @@
-# Bhuvan Harshaj Ravikumar — Interactive 3D Portfolio (Interactive Upgrade)
+# Bhuvan Harshaj Ravikumar
 
 [![Live Demo](https://img.shields.io/badge/Live%20Site-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://bhuvan-3d-portfolio.netlify.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg?style=for-the-badge)](./LICENSE)
